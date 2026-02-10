@@ -5,7 +5,6 @@
   "main": "dist/index.js",
   "scripts": {
     "compile": "hardhat compile",
-    "test": "hardhat test",
     "deploy:factory:amoy": "hardhat run scripts/deploy-factory.ts --network amoy",
     "deploy:token:amoy": "hardhat run scripts/deploy-token.ts --network amoy",
     "status:amoy": "hardhat run scripts/status.ts --network amoy",
@@ -14,7 +13,21 @@
     "status:polygon": "hardhat run scripts/status.ts --network polygon",
     "deploy:factory:arbitrum": "hardhat run scripts/deploy-factory.ts --network arbitrum",
     "deploy:token:arbitrum": "hardhat run scripts/deploy-token.ts --network arbitrum",
-    "deploy:local": "hardhat run scripts/deploy.ts --network localhost"
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "test:": "ts-node src/test-token-transfers.ts",
+    "test:deploy": "hardhat test",
+    "test:kyc": "ts-node -e \"import('./src/test-token-transfers').then(m => m.testKYCVerification())\"",
+    "test:balance": "ts-node -e \"import('./src/test-token-transfers').then(m => m.testCheckBalances())\"",
+    "test:transfer": "ts-node -e \"import('./src/test-token-transfers').then(m => m.testWholeTokenTransfer())\"",
+    "test:fractional": "ts-node -e \"import('./src/test-token-transfers').then(m => m.testFractionalTokenTransfer())\"",
+    "test:batch": "ts-node -e \"import('./src/test-token-transfers').then(m => m.testBatchTransfer())\"",
+    "test:compliance": "ts-node -e \"import('./src/test-token-transfers').then(m => m.testCompliancePreCheck())\"",
+    "get-address": "ts-node ./src/get-address.ts",
+    "generate-wallets": "ts-node ./src/generate-wallets.ts",
+    "get-identity-registry": "ts-node ./src/get-identity-registry.ts",
+    "register-kyc": "ts-node ./src/register-kyc.ts",
+    "mint-tokens": "ts-node ./src/mint-tokens.ts",
+    "manage-roles": "ts-node ./src/manage-roles.ts"
   },
   "dependencies": {
     "@openzeppelin/contracts": "^5.0.1",
